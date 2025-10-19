@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+            rel="stylesheet" />
+        <title>Bookmark js</title>
+        <link rel="stylesheet" href="css/all.min.css" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <main class="py-5 position-relative">
+            <div
+                class="container d-flex flex-column justify-content-center align-items-center">
+                <h1 class="py-2 position-relative">Bookmarker</h1>
+                <div
+                    class="bookmark-body w-100 p-3 py-4 mt-5 d-flex flex-column justify-content-center align-items-center gap-4">
+                    <h2>
+                        <i class="fa-solid fa-bookmark"></i>
+                        Bookmark your favorite sites
+                        <i class="fa-solid fa-bookmark"></i>
+                    </h2>
+                    <div class="w-100 d-flex flex-column justify-content-center">
+                        <label for="bookmarkName" class="pb-2 fw-semibold">
+                            <i class="fa-solid fa-book-bookmark pe-2"></i>
+                            Site Name</label>
+
+                        <input oninput="validateForm(this)" type="text"
+                            placeholder="Bookmark Name" class="form-control"
+                            id="bookmarkName" />
+
+                        <div class="alert alert-danger d-none" role="alert">
+                            Must start with capital letter and be 3-15
+                            characters long.
+                        </div>
+                    </div>
+                    <div class="w-100 d-flex flex-column justify-content-center">
+                        <label for="bookmarkURL" class="pb-2 fw-semibold">
+                            <i class="fa-solid fa-link pe-2"></i> Site
+                            URL</label>
+
+                        <input oninput="validateForm(this)" type="url"
+                            placeholder="Website URL" class="form-control"
+                            id="bookmarkURL" />
+
+                        <div class="alert alert-danger d-none" role="alert">
+                            Must start with www. and end with .com, .org, .net
+                            or .io
+                        </div>
+                    </div>
+                    <button class="btn btn-danger px-5" id="submitBtn"
+                        onclick="sumbitUrl()" disabled>Submit</button>
+                </div>
+                <table class="table text-center">
+                    <thead>
+                        <tr>
+                            <th scope="col">index</th>
+                            <th scope="col">WebsiteName</th>
+                            <th scope="col"> Visit</th>
+                            <th scope="col"> Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myTable">
+
+                    </tbody>
+                </table>
+            </div>
+            <script src="/js/bootstrap.bundle.min.js"></script>
+            <script src="/js/index.js"></script>
+        </body>
+
+    </html>
